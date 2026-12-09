@@ -1,11 +1,12 @@
 "use client"
 
-import React, { useActionState } from 'react'
+import React, { useActionState, useState } from 'react'
 import ApplicationFormAction from '@/Actions/ApplicationFormAction'
 import { ApplicantFormResponse } from '@/types/ApplicationFormTypes'
+import ApplicantResultSection from './ApplicantResultSection'
 import {Spinner} from "@heroui/spinner";
 
-const ApplicationFormSection = () => {
+const ApplicationForm = ({ onReset } : { onReset : () => void }) => {
 
   const initialState : ApplicantFormResponse = {
     success : false,
@@ -13,9 +14,14 @@ const ApplicationFormSection = () => {
   }
 
   const [state, formSubmitssionAction, isLoading] = useActionState(ApplicationFormAction,initialState,)
-   
+
+  // the CV was analyzed, show what the system extracted instead of the form
+  if (state?.success && state.details) {
+    return <ApplicantResultSection details={state.details} onReset={onReset} />
+  }
+
   return (
-    <div>    
+    <div>
       <form action={formSubmitssionAction}>
 
         {/* applicant full name input */}
@@ -55,6 +61,7 @@ const ApplicationFormSection = () => {
         <button
           type='submit'
           className='submit-btn'
+          disabled={isLoading}
         >{
           isLoading ? (
             <p>processing....</p>
@@ -63,25 +70,45 @@ const ApplicationFormSection = () => {
             <p>Apply</p>
           )
         }</button>
-        
+
+        {/* the analysis takes a while, tell the applicant to wait */}
+        {
+          isLoading && (
+            <p className='mt-2 text-[12px] text-zinc-400 text-center'>Reading your CV, this can take up to a minute...</p>
+          )
+        }
+
       </form>
 
-      {/* success message section */}
+      {/* success message section, shown when the CV was saved but nothing could be extracted */}
       {
         state?.success && (
-          <p className='success-message-section'>{state.message}</p>
+          <>
+            <p className='success-message-section'>{state.message}</p>
+            <p className='mt-2 text-[12px] text-zinc-400 text-center'>
+              We could not read the details from your CV automatically, but your application was received.
+            </p>
+          </>
         )
       }
 
       {/* error message section */}
       {
-        state?.error &&(
+        !state?.success && state?.message && (
           <p className='error-message-section'>{state.message}</p>
         )
       }
-      
+
     </div>
   )
+}
+
+// a new key remounts the form, which clears the result and the form state
+const ApplicationFormSection = () => {
+
+  const [formKey, setFormKey] = useState(0)
+
+  return <ApplicationForm key={formKey} onReset={() => setFormKey(key => key + 1)} />
 }
 
 export default ApplicationFormSection

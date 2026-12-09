@@ -1,4 +1,4 @@
-import { ApplicantForm, ApplicantFormResponse } from "@/types/ApplicationFormTypes"
+import { ApplicantForm, ApplicantFormResponse, BackendResponse } from "@/types/ApplicationFormTypes"
 
 
 // function related to check email valiation
@@ -65,10 +65,33 @@ const ApplicationFormAction = async (
         }
 
 
-        
+        // send the form data to the backend (proxied to the Flask server on port 8000, see next.config.ts)
+        const response = await fetch('/api/form_data_handling', {
+            method: 'POST',
+            body: formData
+        });
+
+        if (!response.ok) {
+            return {
+                success: false,
+                message: 'Server error, please try again later'
+            };
+        }
+
+        const result: BackendResponse = await response.json();
+
+        // the backend answers 200 with another message when its own validation rejects the form
+        if (result.message !== 'Success') {
+            return {
+                success: false,
+                message: result.message ?? 'Please enter valid details...'
+            };
+        }
+
         return {
             success: true,
-            message: 'Form submitted successfully'
+            message: 'Form submitted successfully',
+            details: result.details ?? null
         };
     } catch (err) {
         return {
