@@ -73,6 +73,7 @@ const ApplicantResultSection = ({
   const experience = details.applicant_job_experience
   const projects = details.projects
   const otherLinks = details.other_links
+  const skills = details.skills ?? []
 
   return (
     // data-view lets the page widen the card while this view is shown
@@ -143,10 +144,20 @@ const ApplicantResultSection = ({
                   {item.company_name && <p className='text-[13px] text-zinc-400'>{item.company_name}</p>}
                 </div>
                 {item.working_duration && <Chip>{item.working_duration}</Chip>}
+                {item.responsibilities && (
+                  <p className='basis-full text-[13px] text-zinc-400 whitespace-pre-line'>{item.responsibilities}</p>
+                )}
               </li>
             ))
           }
         </ul>
+      </ResultSectionCard>
+
+      {/* skills */}
+      <ResultSectionCard title='Skills' count={skills.length}>
+        <div className='flex flex-wrap gap-1.5'>
+          {skills.map((skill, index) => <Chip key={index}>{skill}</Chip>)}
+        </div>
       </ResultSectionCard>
 
       {/* projects */}

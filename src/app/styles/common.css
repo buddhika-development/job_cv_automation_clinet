@@ -9,6 +9,10 @@ input {
     @apply h-[40px] w-full font-semibold text-[14px] rounded-md px-3 bg-zinc-800 border-[1px] border-zinc-700 gap-y-1 focus:outline-none
 }
 
+select {
+    @apply h-[40px] w-full font-semibold text-[14px] rounded-md px-3 bg-zinc-800 border-[1px] border-zinc-700 focus:outline-none disabled:opacity-60
+}
+
 input[type = 'file']{
     @apply bg-transparent border-none
 }
@@ -32,4 +36,12 @@ label {
 
 .success-message-section {
     @apply text-[14px] text-green-200 bg-green-200/20 border-[1px] border-green-400/20 h-[40px] flex items-center justify-center rounded-lg mt-3
+}
+
+textarea {
+    @apply w-full font-semibold text-[14px] rounded-md px-3 py-2 bg-zinc-800 border-[1px] border-zinc-700 focus:outline-none
+}
+
+summary::-webkit-details-marker {
+    display: none
 }

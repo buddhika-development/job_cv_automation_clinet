@@ -2,7 +2,17 @@ export interface ApplicantForm {
     applicantName : string,
     applicantContact : string,
     applicantEmail : string,
-    applicantCv : File
+    applicantCv : File,
+    // id of the job post the applicant chose, as sent by the select field
+    jobId : string
+}
+
+// a job the applicant can still apply for (GET /api/jobs/open)
+export interface OpenJob {
+    id : number,
+    title : string,
+    description : string,
+    closes_at : string
 }
 
 // ---- details the backend extracted from the CV (same field names as the Flask ApplicantDetails schema) ----
@@ -23,7 +33,9 @@ export interface ProjectDetails {
 export interface ExperienceDetails {
     company_name : string | null,
     working_duration : string | null,
-    position_worked : string | null
+    position_worked : string | null,
+    // what the applicant did in the role (duties, technologies, results)
+    responsibilities ?: string | null
 }
 
 export interface ApplicantDetails {
@@ -35,7 +47,9 @@ export interface ApplicantDetails {
     other_links : string[],
     applicant_education_experience : EducationDetails[],
     projects : ProjectDetails[],
-    applicant_job_experience : ExperienceDetails[]
+    applicant_job_experience : ExperienceDetails[],
+    skills ?: string[],
+    professional_summary ?: string | null
 }
 
 // response of the Flask endpoint POST /api/form_data_handling

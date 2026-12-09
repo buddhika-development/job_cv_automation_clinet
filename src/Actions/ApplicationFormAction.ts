@@ -30,8 +30,17 @@ const ApplicationFormAction = async (
             applicantName: formData.get('applicantName') as string,
             applicantEmail: formData.get('applicantEmail') as string,
             applicantContact: formData.get('applicantContact') as string,
-            applicantCv: formData.get('applicantCv') as File
+            applicantCv: formData.get('applicantCv') as File,
+            jobId: formData.get('jobId') as string
         };
+
+        // the applicant has to choose which job the CV is for
+        if (!formRawData.jobId) {
+            return {
+                success: false,
+                message: 'Please choose the job you are applying for'
+            };
+        }
 
         // Add validation if needed
         if (!formRawData.applicantName || !formRawData.applicantEmail || 
@@ -72,9 +81,12 @@ const ApplicationFormAction = async (
         });
 
         if (!response.ok) {
+            // the backend explains refusals, for example when applications for the job are closed
+            const failure: BackendResponse | null = await response.json().catch(() => null);
+
             return {
                 success: false,
-                message: 'Server error, please try again later'
+                message: failure?.message ?? 'Server error, please try again later'
             };
         }
 
