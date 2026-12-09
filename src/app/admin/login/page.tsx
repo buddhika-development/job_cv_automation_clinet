@@ -1,5 +1,6 @@
 "use client"
 
+import Link from 'next/link'
 import { useActionState } from 'react'
 import { loginAction } from '@/Actions/AdminActions'
 import { JobFormState } from '@/types/AdminTypes'
@@ -20,6 +21,7 @@ export default function LoginPage() {
           <button type="submit" className="submit-btn" disabled={pending}>{pending ? 'Signing in...' : 'Sign in'}</button>
           {state.message && <p className="error-message-section">{state.message}</p>}
         </form>
+        <Link href="/" className="block mt-5 text-center text-[13px] text-zinc-400 hover:text-zinc-100">← Back to the application form</Link>
       </div>
     </div>
   )
